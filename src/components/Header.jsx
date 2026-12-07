@@ -1,5 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import './Header.css'
+
+const NAV_LINKS = [
+  { to: '/', label: 'Inicio' },
+  { to: '/biblioteca', label: 'Biblioteca' },
+]
 
 function Header() {
   return (
@@ -21,8 +26,25 @@ function Header() {
               <circle cx="18" cy="16" r="3" />
             </svg>
           </span>
-          <span className="header__title">app-buscador-musica</span>
+          <span className="header__title">Kodigo Music</span>
         </Link>
+
+        <nav className="header__nav" aria-label="Navegación principal">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) =>
+                `header__nav-link${
+                  isActive ? ' header__nav-link--active' : ''
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </header>
   )
